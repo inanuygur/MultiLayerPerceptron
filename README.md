@@ -4,6 +4,8 @@ A multilayer perceptron for MNIST written from scratch in NumPy: forward pass, b
 softmax cross-entropy and SGD with momentum, with no ML framework or autograd. The design follows
 Simon Haykin, *Neural Networks: A Comprehensive Foundation*, chapter 4 (Multilayer Perceptrons).
 
+An old student project from 2021, modernized in 2026 with AI assistance.
+
 [Türkçe](#türkçe)
 
 ## Result
@@ -90,23 +92,6 @@ python -m mlp.train --lr 0.3 0.2 0.1 --momentum 0.9 0.8 0.7
 
 `ruff check .` and `pytest` run in CI; the tests use synthetic data and download nothing.
 
-## What changed since 2021
-
-The first version was a student project, kept in the git history. Its problems:
-
-- Training started as soon as the script was imported or run; there were no functions to reuse it.
-- The five layers were unrolled by hand, so changing the depth meant editing many places.
-- Weights were updated one sample at a time.
-- The reported "accuracy" counted test samples whose squared error was at most 0.01, not whether
-  the largest output matched the label.
-- Data preparation imported TensorFlow just for one-hot encoding, although the README said no ML
-  libraries were used. The lines that saved the prepared arrays were commented out.
-- Paths were built with backslashes and worked on Windows only.
-- The README pointed to the old MNIST download page.
-
-The original was not re-run, so no comparison of results is made. The rewrite also replaces the
-sigmoid output with squared error by softmax with cross-entropy.
-
 ## License
 
 [MIT](LICENSE)
@@ -119,6 +104,8 @@ NumPy ile sıfırdan yazılmış, MNIST için çok katmanlı algılayıcı: iler
 softmax çapraz entropi ve momentumlu SGD. Hiçbir ML kütüphanesi veya otomatik türev kullanılmaz.
 Temel kaynak Simon Haykin, *Neural Networks: A Comprehensive Foundation*, 4. bölümdür (Çok
 Katmanlı Algılayıcılar). Katman başına ayrı öğrenme oranı ve momentum özelliği korunmuştur.
+
+2021'den kalma eski bir öğrenci projesidir; 2026'da yapay zekâ desteğiyle yenilendi.
 
 ### Kurulum ve çalıştırma
 
